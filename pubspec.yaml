@@ -13,3 +13,6 @@ dependencies:
 
 flutter:
   uses-material-design: true
+
+  image_picker: ^1.0.4      ← photo upload
+intl: ^0.18.1             ← date format
