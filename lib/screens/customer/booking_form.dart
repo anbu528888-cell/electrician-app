@@ -2,7 +2,6 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:intl/intl.dart';
 import '../../l10n/app_strings.dart';
 import '../../models/booking_model.dart';
 import '../../models/service_model.dart';
@@ -22,22 +21,11 @@ class _BookingFormState extends State<BookingForm> {
   final _address = TextEditingController();
   final _phone = TextEditingController();
   XFile? _photo;
-  DateTime _date = DateTime.now().add(const Duration(days: 1));
   bool _saving = false;
 
   Future<void> _pickPhoto(ImageSource src) async {
     final img = await ImagePicker().pickImage(source: src);
     if (img != null) setState(() => _photo = img);
-  }
-
-  Future<void> _pickDate() async {
-    final d = await showDatePicker(
-      context: context,
-      initialDate: _date,
-      firstDate: DateTime.now(),
-      lastDate: DateTime.now().add(const Duration(days: 30)),
-    );
-    if (d != null) setState(() => _date = d);
   }
 
   Future<void> _submit() async {
@@ -67,7 +55,7 @@ class _BookingFormState extends State<BookingForm> {
           : widget.service.nameEn,
       complaint: _complaint.text.trim(),
       photoPath: _photo?.path,
-      preferredDate: DateFormat('yyyy-MM-dd').format(_date),
+      preferredDate: '', // Admin fix பண்ணுவார்
       createdAt: DateTime.now().toIso8601String(),
     );
 
@@ -76,7 +64,7 @@ class _BookingFormState extends State<BookingForm> {
     if (!mounted) return;
     setState(() => _saving = false);
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Booking placed successfully! ✅')),
+      const SnackBar(content: Text('Booking placed! Admin will fix date ✅')),
     );
     Navigator.pop(context);
   }
@@ -97,9 +85,9 @@ class _BookingFormState extends State<BookingForm> {
             TextField(
               controller: _complaint,
               maxLines: 3,
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 labelText: 'Complaint / Issue details',
-                border: const OutlineInputBorder(),
+                border: OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 12),
@@ -119,18 +107,6 @@ class _BookingFormState extends State<BookingForm> {
                 labelText: 'Phone',
                 border: OutlineInputBorder(),
               ),
-            ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: _pickDate,
-                    icon: const Icon(Icons.calendar_today),
-                    label: Text(DateFormat('dd MMM yyyy').format(_date)),
-                  ),
-                ),
-              ],
             ),
             const SizedBox(height: 16),
             const Text('Upload Photo (optional)',
@@ -165,9 +141,7 @@ class _BookingFormState extends State<BookingForm> {
                 onPressed: _saving ? null : _submit,
                 child: _saving
                     ? const CircularProgressIndicator()
-                    : Text(s.t('signup') == 'Sign Up'
-                        ? 'Place Booking'
-                        : 'பதிவு செய்'),
+                    : const Text('Place Booking'),
               ),
             ),
           ],
