@@ -3,7 +3,6 @@ import '../l10n/app_strings.dart';
 import '../services/auth_service.dart';
 import '../services/language_service.dart';
 import 'signup_screen.dart';
-import 'role_select_screen.dart';
 import 'customer/home_screen.dart';
 import 'admin/admin_home.dart';
 
@@ -29,11 +28,59 @@ class _LoginScreenState extends State<LoginScreen> {
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(
-        builder: (_) => user.role == 'admin'
-            ? const AdminHome()
-            : const CustomerHome(),
+        builder: (_) =>
+            user.role == 'admin' ? const AdminHome() : const CustomerHome(),
       ),
       (_) => false,
+    );
+  }
+
+  Future<void> _forgotPassword() async {
+    final email = TextEditingController();
+    await showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: const Text('Forgot Password'),
+        content: TextField(
+          controller: email,
+          decoration: const InputDecoration(labelText: 'Email'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              final ok = await AuthService.userExists(email.text.trim());
+              if (!mounted) return;
+              Navigator.pop(context);
+              if (ok) {
+                // For local app: admin reset code share பண்ணு
+                showDialog(
+                  context: context,
+                  builder: (_) => AlertDialog(
+                    title: const Text('Password Reset'),
+                    content: const Text(
+                        'For security, contact admin to reset password.\n\nAdmin code: SKADMIN2024'),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('OK'),
+                      )
+                    ],
+                  ),
+                );
+              } else {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Email not found')),
+                );
+              }
+            },
+            child: const Text('Send'),
+          ),
+        ],
+      ),
     );
   }
 
@@ -91,6 +138,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     MaterialPageRoute(builder: (_) => const SignupScreen()));
               },
               child: Text(s.t('no_account')),
+            ),
+            TextButton(
+              onPressed: _forgotPassword,
+              child: const Text('Forgot Password?'),
             ),
           ],
         ),
