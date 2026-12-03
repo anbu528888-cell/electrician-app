@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'services/language_service.dart';
+import 'screens/login_screen.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await LanguageService.load();
   runApp(const ElectricianApp());
 }
 
@@ -10,21 +14,10 @@ class ElectricianApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Electrician App',
-      theme: ThemeData(primarySwatch: Colors.blue),
+      title: 'SK Electricals',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(primarySwatch: Colors.blue, useMaterial3: false),
       home: const LoginScreen(),
-    );
-  }
-}
-
-class LoginScreen extends StatelessWidget {
-  const LoginScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Electrician App')),
-      body: const Center(child: Text('Login Screen - Coming Soon')),
     );
   }
 }
