@@ -54,7 +54,9 @@ class _BookingDetailAdminState extends State<BookingDetailAdmin> {
       serviceName: widget.booking.serviceName,
       complaint: widget.booking.complaint,
       photoPath: widget.booking.photoPath,
-      preferredDate: widget.booking.preferredDate,
+      preferredDate: _fixedDate != null
+    ? '${_fixedDate!.day}/${_fixedDate!.month}/${_fixedDate!.year}'
+    : widget.booking.preferredDate,
       status: _status,
       createdAt: widget.booking.createdAt,
     );
