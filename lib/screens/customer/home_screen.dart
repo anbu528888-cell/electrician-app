@@ -4,6 +4,7 @@ import '../../models/service_model.dart';
 import '../../services/auth_service.dart';
 import '../../services/language_service.dart';
 import '../../services/service_service.dart';
+import 'profile_screen.dart';
 import '../../utils/service_icons.dart';
 import '../login_screen.dart';
 import 'booking_form.dart';
@@ -44,6 +45,14 @@ class _CustomerHomeState extends State<CustomerHome> {
       appBar: AppBar(
         title: Text(s.t('app_name')),
         actions: [
+
+          IconButton(
+  icon: const Icon(Icons.person),
+  onPressed: () {
+    Navigator.push(context,
+        MaterialPageRoute(builder: (_) => const ProfileScreen()));
+  },
+),
           IconButton(
             icon: const Icon(Icons.list),
             onPressed: () {
