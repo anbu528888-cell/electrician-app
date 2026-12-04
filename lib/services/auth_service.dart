@@ -74,4 +74,11 @@ class AuthService {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_currentKey);
   }
+
+    static Future<bool> userExists(String email) async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_usersKey) ?? '{}';
+    final Map<String, dynamic> users = jsonDecode(raw);
+    return users.containsKey(email);
+  }
 }
